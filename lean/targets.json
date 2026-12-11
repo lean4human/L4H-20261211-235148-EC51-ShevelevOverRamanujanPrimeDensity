@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235148-EC51-ShevelevOverRamanujanPrimeDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Shevelev’s conjecture on the relative density of over-Ramanujan primes. Let $\\pi_{R'}(x)$ count the over-Ramanujan primes at most $x$. Then\n\n$$\\pi_{R'}(x)\\sim(1-e^{-1})\\,\\pi(x)\\qquad(x\\to+\\infty).$$\n\nEquivalently, $\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\pi_{R'}(x)}{\\pi(x)}=1-e^{-1}$.",
+          "title": "Relative density of over-Ramanujan primes",
+          "value": "The conjecture gives a specific limiting share of primes that have a larger prime in the same interval whose endpoints are twice consecutive primes."
+        },
+        "zh": {
+          "statement": "证明舍韦列夫关于超拉马努金素数相对密度的猜想。设 $\\pi_{R'}(x)$ 为不超过 $x$ 的超拉马努金素数个数，则\n\n$$\\pi_{R'}(x)\\sim(1-e^{-1})\\,\\pi(x)\\qquad(x\\to+\\infty).$$\n\n等价地，$\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\pi_{R'}(x)}{\\pi(x)}=1-e^{-1}$。",
+          "title": "超拉马努金素数的相对密度",
+          "value": "该猜想给出超拉马努金素数在全部素数中的极限占比。将两个相邻素数各乘以二作为区间端点，这类素数在所在的开区间内还有更大的素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Shevelev"
+        ],
+        "locator": "Section nine, Conjecture twenty-five, equation twenty-three, printed page ten",
+        "path": "README.md",
+        "prior_credit": "Vladimir Shevelev stated the conjecture in the cited journal article. The article credits Daniel Berend with the lower bound for the lower limit of the relative proportion.",
+        "revision": "4115caefd23ea033675c6204746e21613b84c7a8",
+        "sha256": "25cacfa69daf2aabf2805dfd0e0cd34cabd6c76bedbbb918d3f8e7490e16da29"
+      },
+      "state": "preparing",
+      "target_digest": "ef26bb91a3be78f6403b0d00eb7ef071667486add80c15ebb102e46c899307d3"
+    }
+  }
 }
