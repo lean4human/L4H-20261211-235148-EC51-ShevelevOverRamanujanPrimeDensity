@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A prime $p\\ge 5$ is over-Ramanujan if there are consecutive primes $a<b$ with $a<p/2<b$ and a prime $q$ with $p<q<2b$.",
+      "id": "prime_threshold",
+      "lean_fragment": "let isOverRamanujan (p : ℕ) : Prop :=\n    p.Prime ∧ 5 ≤ p ∧ ∃ a b : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are consecutive primes $a<b$ with $a<p/2<b$",
+      "id": "half_interval",
+      "lean_fragment": "a.Prime ∧ b.Prime ∧ 2 * a < p ∧ p < 2 * b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consecutive means that there is no prime strictly between $a$ and $b$.",
+      "id": "adjacency",
+      "lean_fragment": "(∀ t : ℕ, a < t → t < b → ¬t.Prime) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a prime $q$ with $p<q<2b$.",
+      "id": "prime_to_the_right",
+      "lean_fragment": "∃ q : ℕ, q.Prime ∧ p < q ∧ q < 2 * b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\pi_{R'}(x)$ count the over-Ramanujan primes at most $x$.",
+      "id": "numerator",
+      "lean_fragment": "let overRamanujanCount (cutoff : ℕ) : ℕ := by\n    classical\n    exact ((Finset.range (cutoff + 1)).filter isOverRamanujan).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $x$, let $\\pi(x)$ count all primes at most $x$.",
+      "id": "denominator",
+      "lean_fragment": "let cutoff := Nat.floor x\n    |(overRamanujanCount cutoff : ℝ) / (Nat.primeCounting cutoff : ℝ) -",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\pi_{R'}(x)\\sim(1-e^{-1})\\,\\pi(x)\\qquad(x\\to+\\infty).$$\n\nEquivalently, $\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\pi_{R'}(x)}{\\pi(x)}=1-e^{-1}$.",
+      "id": "asymptotic_density",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ X : ℝ, 2 ≤ X ∧ ∀ x : ℝ, X ≤ x →\n    let cutoff := Nat.floor x\n    |(overRamanujanCount cutoff : ℝ) / (Nat.primeCounting cutoff : ℝ) -\n      (1 - Real.exp (-(1 : ℝ)))| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4115caefd23ea033675c6204746e21613b84c7a8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes interval membership and adjacency explicit and expresses the relative density as an eventual bound on the error of the counting ratio for every positive real tolerance.",
+      "credit": "Vladimir Shevelev states the conjecture and gives a heuristic in the cited journal article. He credits Daniel Berend with the lower bound for the lower limit and Greg Martin with the computation for the first million primes.",
+      "motivation": "Shevelev asks for the limiting share of primes that have a larger prime in the same open interval formed by doubling consecutive primes. His conjectured share is one minus the reciprocal of Euler’s number.",
+      "statement": "Prove Shevelev’s conjecture on the relative density of over-Ramanujan primes. Let $\\pi_{R'}(x)$ count the over-Ramanujan primes at most $x$. Then\n\n$$\\pi_{R'}(x)\\sim(1-e^{-1})\\,\\pi(x)\\qquad(x\\to+\\infty).$$\n\nEquivalently, $\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\pi_{R'}(x)}{\\pi(x)}=1-e^{-1}$.",
+      "title": "Relative density of over-Ramanujan primes"
+    },
+    "zh": {
+      "contribution": "Lean 明确写出开区间的端点和素数的相邻性，并要求计数比值对每个正实数误差都在全部充分大的实数截点上达到所需精度。",
+      "credit": "弗拉基米尔·舍韦列夫在所引期刊论文中提出猜想并给出启发式论证。论文将下极限的下界归功于丹尼尔·贝伦德，将前一百万个素数的计算归功于格雷格·马丁。",
+      "motivation": "舍韦列夫研究有多少素数在同一个开区间内还有更大的素数。该开区间的端点是两个相邻素数的二倍。猜想给出的极限占比是一减自然对数的底的倒数。",
+      "statement": "证明舍韦列夫关于超拉马努金素数相对密度的猜想。设 $\\pi_{R'}(x)$ 为不超过 $x$ 的超拉马努金素数个数，则\n\n$$\\pi_{R'}(x)\\sim(1-e^{-1})\\,\\pi(x)\\qquad(x\\to+\\infty).$$\n\n等价地，$\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\pi_{R'}(x)}{\\pi(x)}=1-e^{-1}$。",
+      "title": "超拉马努金素数的相对密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235148-EC51-ShevelevOverRamanujanPrimeDensity",
+  "review_scope": {
+    "boundary_cases": "The prime threshold includes five in the test and excludes two and three. The interval endpoints are strict, while the counting cutoff is inclusive. The threshold at least two keeps the denominator positive.",
+    "correspondence": {
+      "conclusion": "The ratio of the over-Ramanujan prime count to the prime count tends to one minus the reciprocal of Euler’s number as the cutoff tends to positive infinity.",
+      "correspondence": "Doubling the strict half-prime inequalities preserves their meaning. Flooring a real cutoff preserves both inclusive counts. Since the density constant is positive, the ratio limit is equivalent to the paper’s asymptotic equivalence.",
+      "definitions": "Definition twelve invokes Condition six. A qualifying prime is at least five, its half lies between consecutive primes, and a larger prime lies strictly below twice the upper one. Both counting functions include their cutoff.",
+      "hypotheses": "Prime variables are natural numbers with the stated primality and order tests. The cutoff and tolerance are real, and the tolerance is positive. Choosing the eventual threshold at least two ensures a positive denominator.",
+      "reviewer": "site-review-kPfkGdmmJXNKtX2sqzjhInJoaq-BXrMBuFeWYOYVe6w",
+      "scope": "The target covers the full fixed-scale density conjecture. The article proposes the variable-scale density separately in Conjecture 38 and the unbounded separation of indexed primes in Conjecture 40.",
+      "source_statement": "This is Vladimir Shevelev’s Conjecture 25 in section nine, equation twenty-three, on printed page ten of the journal article. It gives the asymptotic count of over-Ramanujan primes."
+    },
+    "dependencies": "Mathlib provides primality, finite ranges and cardinality, prime counting, floor and the real exponential. The target has no probabilistic or density hypothesis.",
+    "domains": "The prime and count variables are natural numbers. The tolerance, cutoff and threshold are real numbers, and both counts are cast to real numbers before division.",
+    "nonvacuity": "Every real threshold has a nonempty unbounded upper ray. The denominator counts the prime two throughout that ray. Eleven satisfies the over-Ramanujan test, with adjacent primes five and seven and a larger prime thirteen.",
+    "preparer": "site-publication-4115caefd23ea033675c6204746e21613b84c7a8",
+    "reviewer": "site-review-kPfkGdmmJXNKtX2sqzjhInJoaq-BXrMBuFeWYOYVe6w",
+    "source_sha256": "25cacfa69daf2aabf2805dfd0e0cd34cabd6c76bedbbb918d3f8e7490e16da29",
+    "target_digest": "ef26bb91a3be78f6403b0d00eb7ef071667486add80c15ebb102e46c899307d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Shevelev"
+    ],
+    "locator": "Section nine, Conjecture twenty-five, equation twenty-three, printed page ten",
+    "path": "README.md",
+    "prior_credit": "Vladimir Shevelev stated the conjecture in the cited journal article. The article credits Daniel Berend with the lower bound for the lower limit of the relative proportion.",
+    "revision": "4115caefd23ea033675c6204746e21613b84c7a8",
+    "sha256": "25cacfa69daf2aabf2805dfd0e0cd34cabd6c76bedbbb918d3f8e7490e16da29"
+  },
+  "source_digest": "25cacfa69daf2aabf2805dfd0e0cd34cabd6c76bedbbb918d3f8e7490e16da29",
+  "sources": {
+    "README.md": {
+      "sha256": "25cacfa69daf2aabf2805dfd0e0cd34cabd6c76bedbbb918d3f8e7490e16da29"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isOverRamanujan (p : ℕ) : Prop :=\n    p.Prime ∧ 5 ≤ p ∧ ∃ a b : ℕ,\n      a.Prime ∧ b.Prime ∧ 2 * a < p ∧ p < 2 * b ∧\n      (∀ t : ℕ, a < t → t < b → ¬t.Prime) ∧\n      ∃ q : ℕ, q.Prime ∧ p < q ∧ q < 2 * b\n  let overRamanujanCount (cutoff : ℕ) : ℕ := by\n    classical\n    exact ((Finset.range (cutoff + 1)).filter isOverRamanujan).card\n  ∀ ε : ℝ, 0 < ε → ∃ X : ℝ, 2 ≤ X ∧ ∀ x : ℝ, X ≤ x →\n    let cutoff := Nat.floor x\n    |(overRamanujanCount cutoff : ℝ) / (Nat.primeCounting cutoff : ℝ) -\n      (1 - Real.exp (-(1 : ℝ)))| < ε\n",
+    "state": "preparing",
+    "target_digest": "ef26bb91a3be78f6403b0d00eb7ef071667486add80c15ebb102e46c899307d3"
+  },
+  "target_id": "proposition"
+}
