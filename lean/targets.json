@@ -24,6 +24,30 @@
           "value": "该猜想给出超拉马努金素数在全部素数中的极限占比。将两个相邻素数各乘以二作为区间端点，这类素数在所在的开区间内还有更大的素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime threshold includes five in the test and excludes two and three. The interval endpoints are strict, while the counting cutoff is inclusive. The threshold at least two keeps the denominator positive.",
+        "correspondence": {
+          "conclusion": "The ratio of the over-Ramanujan prime count to the prime count tends to one minus the reciprocal of Euler’s number as the cutoff tends to positive infinity.",
+          "correspondence": "Doubling the strict half-prime inequalities preserves their meaning. Flooring a real cutoff preserves both inclusive counts. Since the density constant is positive, the ratio limit is equivalent to the paper’s asymptotic equivalence.",
+          "definitions": "Definition twelve invokes Condition six. A qualifying prime is at least five, its half lies between consecutive primes, and a larger prime lies strictly below twice the upper one. Both counting functions include their cutoff.",
+          "hypotheses": "Prime variables are natural numbers with the stated primality and order tests. The cutoff and tolerance are real, and the tolerance is positive. Choosing the eventual threshold at least two ensures a positive denominator.",
+          "reviewer": "site-review-kPfkGdmmJXNKtX2sqzjhInJoaq-BXrMBuFeWYOYVe6w",
+          "scope": "The target covers the full fixed-scale density conjecture. The article proposes the variable-scale density separately in Conjecture 38 and the unbounded separation of indexed primes in Conjecture 40.",
+          "source_statement": "This is Vladimir Shevelev’s Conjecture 25 in section nine, equation twenty-three, on printed page ten of the journal article. It gives the asymptotic count of over-Ramanujan primes."
+        },
+        "dependencies": "Mathlib provides primality, finite ranges and cardinality, prime counting, floor and the real exponential. The target has no probabilistic or density hypothesis.",
+        "domains": "The prime and count variables are natural numbers. The tolerance, cutoff and threshold are real numbers, and both counts are cast to real numbers before division.",
+        "evidence": {
+          "audit_sha256": "d86df3b5da8820c1206930c59068d6dc61def0f5b428bd6cae9728ca353b0501",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e067c58a6c46ada9c976c4b9172751d7f6705cf10111bdec9e021601511ca447"
+        },
+        "nonvacuity": "Every real threshold has a nonempty unbounded upper ray. The denominator counts the prime two throughout that ray. Eleven satisfies the over-Ramanujan test, with adjacent primes five and seven and a larger prime thirteen.",
+        "preparer": "site-publication-4115caefd23ea033675c6204746e21613b84c7a8",
+        "reviewer": "site-review-kPfkGdmmJXNKtX2sqzjhInJoaq-BXrMBuFeWYOYVe6w",
+        "source_sha256": "25cacfa69daf2aabf2805dfd0e0cd34cabd6c76bedbbb918d3f8e7490e16da29",
+        "target_digest": "ef26bb91a3be78f6403b0d00eb7ef071667486add80c15ebb102e46c899307d3"
+      },
       "source": {
         "authors": [
           "Vladimir Shevelev"
@@ -34,7 +58,7 @@
         "revision": "4115caefd23ea033675c6204746e21613b84c7a8",
         "sha256": "25cacfa69daf2aabf2805dfd0e0cd34cabd6c76bedbbb918d3f8e7490e16da29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ef26bb91a3be78f6403b0d00eb7ef071667486add80c15ebb102e46c899307d3"
     }
   }
