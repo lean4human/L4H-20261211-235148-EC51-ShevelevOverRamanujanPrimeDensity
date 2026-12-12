@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Five is eligible for testing and fails because its open right interval ends at six. Two and three fail the threshold.",
+      "clause": "prime_threshold",
+      "conclusion": "All qualifying candidates must also satisfy the adjoining endpoint and right-hand witness conditions.",
+      "definitions": "Primality and the lower threshold are two conjuncts in the definition from Condition six.",
+      "dependencies": "Mathlib’s natural primality predicate and the usual natural-number order give the tests used in this clause.",
+      "hypotheses": "The candidate must be prime and at least five before any interval witnesses can certify membership.",
+      "nonvacuity": "The prime eleven meets the threshold and satisfies the interval test with endpoints five and seven and witness thirteen.",
+      "quantifiers": "The filter applies the membership predicate to each natural number in the counting range.",
+      "scope_and_credit": "The threshold and membership rule are taken from Shevelev’s Condition six and Definition twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at either doubled endpoint is excluded. In particular any eligible prime is odd, so its half cannot equal a prime integer.",
+      "clause": "half_interval",
+      "conclusion": "The doubled inequalities place the candidate strictly between the doubled endpoints and entail their ascending order.",
+      "definitions": "The same two prime witnesses bound the candidate’s half, and their adjacency is enforced in the following conjunct.",
+      "dependencies": "The arithmetic uses only natural multiplication and order, with equivalence to halving in the real numbers.",
+      "hypotheses": "Both endpoints are prime and multiplication by positive two converts both strict inequalities without rounding.",
+      "nonvacuity": "The adjacent endpoints five and seven contain half of eleven strictly between them.",
+      "quantifiers": "There must be two natural endpoint witnesses for each qualifying candidate prime.",
+      "scope_and_credit": "The two endpoints are the consecutive indexed primes in Shevelev’s Condition six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparisons spare both endpoints from the exclusion and allow adjacent prime endpoints with no intermediate integer.",
+      "clause": "adjacency",
+      "conclusion": "The universal exclusion selects the consecutive pair surrounding the half of the candidate.",
+      "definitions": "Two ordered primes with no intervening prime are adjacent in the increasing list of primes.",
+      "dependencies": "Only the natural primality predicate and the strict order are needed to state adjacency.",
+      "hypotheses": "The ordering and primality of the endpoints are supplied by the preceding conjuncts.",
+      "nonvacuity": "For endpoints five and seven, the only intermediate integer is six, which is composite.",
+      "quantifiers": "Every natural number strictly between the selected endpoints is required to fail the prime test.",
+      "scope_and_credit": "This clause makes the consecutive prime indexing of Condition six explicit in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate and the doubled upper endpoint cannot serve as the witness.",
+      "clause": "prime_to_the_right",
+      "conclusion": "This is exactly the existence of a prime in the open interval from the candidate to twice the upper endpoint.",
+      "definitions": "The right endpoint is twice the upper prime of the same adjacent pair that bounds the candidate’s half.",
+      "dependencies": "The clause uses natural primality, strict order and multiplication by two.",
+      "hypotheses": "The witness must be prime and satisfy both strict inequalities simultaneously.",
+      "nonvacuity": "For candidate eleven and upper endpoint seven, thirteen lies strictly inside the required interval.",
+      "quantifiers": "A natural-number prime witness is required within the specified interval for each qualifying candidate.",
+      "scope_and_credit": "The open right-hand interval is precisely the test described in Shevelev’s Condition six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range ends at the successor of the floor, so a qualifying prime equal to the cutoff is counted.",
+      "clause": "numerator",
+      "conclusion": "The resulting natural cardinality is the inclusive count of over-Ramanujan primes required for the numerator.",
+      "definitions": "The cardinality of the filtered range counts exactly the members satisfying the preceding predicate.",
+      "dependencies": "Finite range, filtering and cardinality come from Mathlib. Classical decidability is used for the filter.",
+      "hypotheses": "The real cutoff in the eventual limit is at least two, so its natural floor gives the corresponding integer cutoff.",
+      "nonvacuity": "The count includes eleven at cutoff eleven and is zero at cutoff two. Both outcomes are allowed.",
+      "quantifiers": "For each cutoff the finite filter tests every natural number up to and including its floor.",
+      "scope_and_credit": "Section nine defines the numerator as the count of over-Ramanujan primes not exceeding the variable cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer prime at the cutoff belongs to the count. Cutoffs below the first prime are excluded from the tail.",
+      "clause": "denominator",
+      "conclusion": "The denominator is the count of all primes required by the relative density and the ratio is real.",
+      "definitions": "Mathlib’s inclusive prime-counting function applied to the natural floor counts exactly the primes at most the real cutoff.",
+      "dependencies": "The half-space condition on real cutoffs supports natural floor, and Mathlib supplies the inclusive prime count.",
+      "hypotheses": "The threshold is at least two, and the two counts use the same floor before their casts to the real numbers.",
+      "nonvacuity": "Two is counted for every admitted cutoff, giving a positive denominator and a defined real ratio.",
+      "quantifiers": "The denominator is evaluated for every real cutoff at or above the eventual threshold.",
+      "scope_and_credit": "The denominator is the ordinary prime-counting function used by Shevelev in equation twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff may equal the threshold, which can always be enlarged. The error must be strictly smaller than the given tolerance.",
+      "clause": "asymptotic_density",
+      "conclusion": "The ratio tends to the specified positive constant, which is equivalent to the asymptotic equivalence in equation twenty-three.",
+      "definitions": "The absolute difference uses the two inclusive counts and the constant one minus the exponential of negative one.",
+      "dependencies": "The equivalence uses the positivity of the constant and of the eventual prime count. Lean states the epsilon condition directly.",
+      "hypotheses": "The bound on the threshold ensures that the denominator is positive throughout the eventual ray.",
+      "nonvacuity": "The quantified upper ray is unbounded for each threshold, and prime two always contributes to the denominator there.",
+      "quantifiers": "For every positive real tolerance there exists a real threshold and the error bound holds for every real cutoff above it.",
+      "scope_and_credit": "Shevelev proposed the fixed-scale density in Conjecture 25. The heuristic and Berend’s lower bound have their own evidentiary scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e067c58a6c46ada9c976c4b9172751d7f6705cf10111bdec9e021601511ca447",
+  "repository": "lean4human/L4H-20261211-235148-EC51-ShevelevOverRamanujanPrimeDensity",
+  "reviewer_operation": "site-review-kPfkGdmmJXNKtX2sqzjhInJoaq-BXrMBuFeWYOYVe6w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the candidate prime and threshold, the consecutive prime endpoints and their strict order around its half, the larger prime in the open interval, both inclusive counting functions, and the limit and exact constant in Shevelev’s Conjecture 25. Natural floors give the same counts for real cutoffs. The positive-tolerance quantifier and universal real tail express the whole limit. The paper supplies a conjecture with a heuristic and separately credits Daniel Berend for a lower-limit bound.",
+  "source_digest": "25cacfa69daf2aabf2805dfd0e0cd34cabd6c76bedbbb918d3f8e7490e16da29",
+  "target_id": "proposition"
+}
